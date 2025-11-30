@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-SmartCampus | Login</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+
+<style>
+  .role-card{
+    cursor:pointer;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .role-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 25px 60px rgba(0,0,0,0.55);
+  }
+  .login-box{
+    max-width:520px;margin:auto
+  }
+</style>
+
+</head>
+<body>
+
+<div class="container py-5">
+
+  <div class="header-brand mb-4">
+    <div class="logo">ES</div>
+    <div>
+      <div class="app-title">E-SmartCampus</div>
+      <div class="small-muted">Portail intelligent — prototype pitch</div>
+    </div>
+  </div>
+
+  <!-- login box -->
+  <div class="container-glass f-card login-box mb-4">
+      <h3 class="fw-bold mb-3">Connexion</h3>
+      <p class="small-muted">Pas de base de données — simple simulation pour le pitch.</p>
+
+      <div class="mb-3">
+        <label class="form-label small-muted">Numéro RFID</label>
+        <input id="rfid" class="form-control" placeholder="ex: RFID1001">
+      </div>
+
+      <button class="btn btn-primary w-100 mt-2" onclick="loginMock()">Se connecter (mock)</button>
+      <a href="index.html" class="btn btn-dark-ghost w-100 mt-2">Créer un compte</a>
+
+      <div id="loginMsg" class="small-muted mt-3"></div>
+  </div>
+
+  <!-- roles floating selection -->
+  <h4 class="text-center small-muted mb-3">ou choisir un rôle pour tester :</h4>
+
+  <div class="row g-4">
+      <div class="col-md-4">
+        <div class="container-glass f-card role-card text-center p-4" onclick="chooseRole('etudiant')">
+            <h5 class="fw-bold">Étudiant</h5>
+            <p class="small-muted">Dashboard intelligent + humeur, planning, resto, foyer…</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="container-glass f-card role-card text-center p-4" onclick="chooseRole('resto')">
+            <h5 class="fw-bold">Restauration</h5>
+            <p class="small-muted">Prévisions repas + allergies + réservations</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="container-glass f-card role-card text-center p-4" onclick="chooseRole('foyer')">
+            <h5 class="fw-bold">Directeur Foyer</h5>
+            <p class="small-muted">Occupations, santé, logistique</p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="container-glass f-card role-card text-center p-4" onclick="chooseRole('centre')">
+            <h5 class="fw-bold">Centre Universitaire</h5>
+            <p class="small-muted">Clubs + événements + étudiants inscrits</p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="container-glass f-card role-card text-center p-4" onclick="chooseRole('etablissement')">
+            <h5 class="fw-bold">Université / Établissement</h5>
+            <p class="small-muted">Départements, emplois du temps, supports</p>
+        </div>
+      </div>
+  </div>
+</div>
+
+<script>
+// redirection automatique selon rôle
+function chooseRole(r){
+  const map = {
+    'etudiant': 'EtudiantUI.html',
+    'resto': 'RestoUI.html',
+    'foyer': 'FoyerUI.html',
+    'centre': 'CentreUI.html',
+    'etablissement': 'EtablissementUI.html'
+  };
+  window.location.href = map[r];
+}
+
+// mock login RFID
+function loginMock(){
+  const id = document.getElementById("rfid").value.trim();
+  if(id.length < 3){
+      loginMsg.textContent = "Veuillez entrer un identifiant RFID valide.";
+      return;
+  }
+  // redirection par défaut : étudiant
+  window.location.href = "EtudiantUI.html";
+}
+</script>
+
+</body>
+</html>
